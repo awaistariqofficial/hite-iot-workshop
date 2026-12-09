@@ -143,6 +143,7 @@
           <a href="#overview" class="hover:text-navy-900 dark:hover:text-white transition-colors">Workshop</a>
           <a href="#roadmap" class="hover:text-navy-900 dark:hover:text-white transition-colors">IoT Roadmap</a>
           <a href="#videos" class="hover:text-navy-900 dark:hover:text-white transition-colors">Learning Videos</a>
+          <a href="#rc-car-tutorial" class="hover:text-navy-900 dark:hover:text-white transition-colors">RC Car Build</a>
           <a href="#speakers" class="hover:text-navy-900 dark:hover:text-white transition-colors">Speakers</a>
         </nav>
 
@@ -174,6 +175,7 @@
       <a href="#overview" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Workshop Overview</a>
       <a href="#roadmap" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">IoT Roadmap</a>
       <a href="#videos" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Learning Videos</a>
+      <a href="#rc-car-tutorial" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">4WD RC Car Tutorial</a>
       <a href="#speakers" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Speakers &amp; Venue</a>
     </div>
   </header>
@@ -438,13 +440,13 @@
       <div id="reference-book" class="reveal mt-14 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div class="md:col-span-4 lg:col-span-3 flex justify-center">
-            <div class="block w-48 sm:w-52 rounded-xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 bg-white">
+            <a href="https://drive.google.com/file/d/1FVqheMbyxJden8KeO8fanSVizhtsbvmW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="block w-48 sm:w-52 rounded-xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 hover:scale-[1.02] transition-transform duration-300 bg-white">
               <img
                 src="book-cover.jpg"
                 alt="Designing Embedded Systems with Arduino Book Cover"
                 class="w-full h-auto object-cover"
               />
-            </div>
+            </a>
           </div>
           <div class="md:col-span-8 lg:col-span-9 space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900/10 dark:bg-white/10 text-navy-900 dark:text-sky-300 text-xs font-bold uppercase tracking-wider">
@@ -459,6 +461,15 @@
               A practical, code-rich companion guide for the workshop covering Arduino Uno R3 basics, Digital &amp; Analog I/O, Serial Monitor, 18+ sensor modules (DHT11, HC-SR04, PIR, gas, flame), motor control (DC, stepper, servo), wireless modules (Bluetooth HC-05, nRF24L01, Wi-Fi), and end-to-end case studies.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://drive.google.com/file/d/1FVqheMbyxJden8KeO8fanSVizhtsbvmW/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-bold shadow-md shadow-crimson-600/20 transition-all"
+              >
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>See the Book (PDF)</span>
+              </a>
               <a
                 href="https://docs.arduino.cc/"
                 target="_blank"
@@ -527,6 +538,362 @@
               <span>ESP32 ESP-IDF Docs</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 4WD Bluetooth RC Car Tutorial -->
+  <section id="rc-car-tutorial" class="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-crimson-600 mb-2">Hands-On Project Tutorial</p>
+          <h2 class="text-3xl font-bold text-navy-900 dark:text-white tracking-tight">Build a 4WD Bluetooth RC Car</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+            Complete step-by-step hardware assembly, L293D motor shield wiring, and Arduino sketch using a 2S 18650 Li-Ion pack and Bluetooth module.
+          </p>
+        </div>
+        <a href="#rc-code-box" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 dark:bg-crimson-600 text-white text-xs font-semibold hover:bg-navy-800 dark:hover:bg-crimson-700 transition-colors shadow-sm self-start md:self-auto">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span>Jump to RC_CarCode.ino</span>
+        </a>
+      </div>
+
+      <!-- Materials + Build Photos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+        <div class="lg:col-span-5 reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-lg bg-navy-900 dark:bg-crimson-600 text-white flex items-center justify-center">
+              <i data-lucide="package" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-lg font-bold text-navy-900 dark:text-white">Materials Used</h3>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>2 &times; 18650 Lithium-Ion Batteries</strong> (7.4V nominal / 8.4V full)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>2S Li-Ion Charger</strong> &amp; <strong>2S Battery Case</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>Arduino Uno</strong> microcontroller board</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>4W Motor Driver</strong> (L293D Motor Control Shield)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>Bluetooth Sensor</strong> (HC-05 or HC-06 module)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>Connector Cables</strong> (4&times; jumper wires)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>4-Wheel Car Chassis</strong> (aluminum frame)</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>4 &times; DC Motors</strong> &amp; <strong>4 &times; Tires</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson-600 mt-2 shrink-0"></span><span><strong>Zip Ties</strong> for mounting &amp; cable management</span></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <figure class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <img src="rc-car-chassis.jpg" alt="4WD Aluminum Chassis with 2S 18650 Battery Holder and Front Bluetooth Module" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong class="block text-navy-900 dark:text-white text-sm mb-0.5">1. Chassis &amp; Power Layout</strong>
+              4WD aluminum frame with 4 TT motors, 2S 18650 battery holder, and front-mounted Bluetooth module.
+            </figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <img src="rc-car-wiring.jpg" alt="L293D Motor Shield Mounted on Arduino Uno with M1-M4 and +M/GND Wiring" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong class="block text-navy-900 dark:text-white text-sm mb-0.5">2. L293D Shield &amp; Wiring</strong>
+              Motor shield zip-tied over the Arduino Uno with M1&ndash;M4 motor terminals, +M/GND battery input, and Bluetooth jumpers.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Pinout Table & Step-by-Step Guide -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+        <div class="lg:col-span-5 reveal space-y-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
+              <i data-lucide="cable" class="w-4 h-4 text-crimson-600"></i>
+              <h3 class="font-bold text-sm text-navy-900 dark:text-white">Wiring &amp; Pinout Mapping</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs uppercase">
+                  <tr>
+                    <th class="px-4 py-2.5 font-semibold">Part</th>
+                    <th class="px-4 py-2.5 font-semibold">Shield / Uno Pin</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                  <tr><td class="px-4 py-2.5 font-medium">2S Battery (+)</td><td class="px-4 py-2.5 font-mono text-xs">EXT_PWR <strong>+M</strong></td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">2S Battery (&minus;)</td><td class="px-4 py-2.5 font-mono text-xs">EXT_PWR <strong>GND</strong></td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Left Motors (2&times;)</td><td class="px-4 py-2.5 font-mono text-xs"><strong>M1</strong> &amp; <strong>M2</strong></td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Right Motors (2&times;)</td><td class="px-4 py-2.5 font-mono text-xs"><strong>M3</strong> &amp; <strong>M4</strong></td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Bluetooth VCC / GND</td><td class="px-4 py-2.5 font-mono text-xs"><strong>+5V</strong> &amp; <strong>Gnd</strong></td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Bluetooth TXD / RXD</td><td class="px-4 py-2.5 font-mono text-xs"><strong>Pin 0 (RX)</strong> &amp; <strong>Pin 1 (TX)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-amber-300/70 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/30 p-4 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+            <strong class="block font-bold mb-1">Upload Tip:</strong>
+            Disconnect the Bluetooth <code class="font-mono font-semibold">TXD</code>/<code class="font-mono font-semibold">RXD</code> wires from Pins 0 and 1 before uploading via USB, then reconnect them afterward.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-lg bg-crimson-600 text-white flex items-center justify-center">
+              <i data-lucide="list-ordered" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-lg font-bold text-navy-900 dark:text-white">Step-by-Step Build Guide</h3>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span><strong>Charge 18650 Cells:</strong> Fully charge both Li-Ion batteries with the 2S charger. Leave them out of the battery case until all wiring is complete.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span><strong>Assemble Chassis:</strong> Mount the 4 DC motors and tires onto the 4-wheel chassis, attach the 2S battery case on top, and tidy motor wires with zip ties.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span><strong>Stack Shield on Uno:</strong> Seat the L293D Motor Shield onto the Arduino Uno headers, place an insulating pad under the Uno to prevent shorts on the metal chassis, and secure with a zip tie.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span><strong>Wire Motors &amp; Power:</strong> Connect left motors to <code class="font-mono text-xs">M1</code>/<code class="font-mono text-xs">M2</code>, right motors to <code class="font-mono text-xs">M3</code>/<code class="font-mono text-xs">M4</code>, and the 2S battery leads to <code class="font-mono text-xs">+M</code>/<code class="font-mono text-xs">GND</code> with the yellow <code class="font-mono text-xs">PWR</code> jumper installed.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span><span><strong>Connect Bluetooth:</strong> Wire <code class="font-mono text-xs">VCC &rarr; +5V</code>, <code class="font-mono text-xs">GND &rarr; Gnd</code>, <code class="font-mono text-xs">TXD &rarr; Pin 0</code>, and <code class="font-mono text-xs">RXD &rarr; Pin 1</code> using connector cables.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span><span><strong>Install Library &amp; Upload:</strong> Install <em>Adafruit Motor Shield library</em> (<code class="font-mono text-xs">AFMotor.h</code>) in Arduino IDE, unplug Bluetooth TX/RX, upload <code class="font-mono text-xs">RC_CarCode.ino</code>, and reconnect TX/RX.</span></li>
+            <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-navy-900 dark:bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">7</span><span><strong>Pair &amp; Drive:</strong> Insert the 18650 batteries, pair your phone with the Bluetooth module (PIN <code class="font-mono text-xs">1234</code> or <code class="font-mono text-xs">0000</code>), and test Forward. Swap a motor&rsquo;s two wires if it spins backward.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- RC_CarCode.ino + Command Reference -->
+      <div id="rc-code-box" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-navy-950 text-slate-100 overflow-hidden shadow-lg">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-navy-900/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson-600"></span>
+              <span class="font-mono text-xs font-semibold text-sky-300">RC_CarCode.ino</span>
+            </div>
+            <button
+              id="copyRcCodeBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-crimson-600 text-white text-xs font-semibold transition-colors"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copyRcCodeLabel">Copy Code</span>
+            </button>
+          </div>
+          <pre id="rcCodeBlock" class="p-5 sm:p-6 text-xs sm:text-sm font-mono overflow-x-auto max-h-[420px] leading-relaxed text-sky-100">#include &lt;AFMotor.h&gt;
+
+AF_DCMotor motor1(1, MOTOR12_1KHZ);
+AF_DCMotor motor2(2, MOTOR12_1KHZ);
+AF_DCMotor motor3(3, MOTOR34_1KHZ);
+AF_DCMotor motor4(4, MOTOR34_1KHZ);
+
+char val;
+int Speeed = 255;
+
+void setup()
+{
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  if (Serial.available()) {
+    val = Serial.read();
+    Serial.println(val);
+    Stop();
+
+    if (val == 'F') {
+      forward();
+    }
+
+    if (val == 'B') {
+      back();
+    }
+
+    if (val == 'L') {
+      left();
+    }
+
+    if (val == 'R') {
+      right();
+    }
+
+    if (val == 'I') {
+      topright();
+    }
+
+    if (val == 'J') {
+      topleft();
+    }
+
+    if (val == 'K') {
+      bottomright();
+    }
+
+    if (val == 'M') {
+      bottomleft();
+    }
+
+    if (val == 'T') {
+      Stop();
+    }
+  }
+}
+
+void forward()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(FORWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(FORWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(FORWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(FORWARD);
+}
+
+void back()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(BACKWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(BACKWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(BACKWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(BACKWARD);
+}
+
+void left()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(FORWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(FORWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(BACKWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(BACKWARD);
+}
+
+void right()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(BACKWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(BACKWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(FORWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(FORWARD);
+}
+
+void topright()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(FORWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(FORWARD);
+
+  motor3.setSpeed(Speeed / 3.1);
+  motor3.run(FORWARD);
+
+  motor4.setSpeed(Speeed / 3.1);
+  motor4.run(FORWARD);
+}
+
+void topleft()
+{
+  motor1.setSpeed(Speeed / 3.1);
+  motor1.run(FORWARD);
+
+  motor2.setSpeed(Speeed / 3.1);
+  motor2.run(FORWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(FORWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(FORWARD);
+}
+
+void bottomright()
+{
+  motor1.setSpeed(Speeed);
+  motor1.run(BACKWARD);
+
+  motor2.setSpeed(Speeed);
+  motor2.run(BACKWARD);
+
+  motor3.setSpeed(Speeed / 3.1);
+  motor3.run(BACKWARD);
+
+  motor4.setSpeed(Speeed / 3.1);
+  motor4.run(BACKWARD);
+}
+
+void bottomleft()
+{
+  motor1.setSpeed(Speeed / 3.1);
+  motor1.run(BACKWARD);
+
+  motor2.setSpeed(Speeed / 3.1);
+  motor2.run(BACKWARD);
+
+  motor3.setSpeed(Speeed);
+  motor3.run(BACKWARD);
+
+  motor4.setSpeed(Speeed);
+  motor4.run(BACKWARD);
+}
+
+void Stop()
+{
+  motor1.setSpeed(0);
+  motor1.run(RELEASE);
+
+  motor2.setSpeed(0);
+  motor2.run(RELEASE);
+
+  motor3.setSpeed(0);
+  motor3.run(RELEASE);
+
+  motor4.setSpeed(0);
+  motor4.run(RELEASE);
+}</pre>
+        </div>
+
+        <div class="lg:col-span-4 reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden self-start">
+          <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
+            <i data-lucide="smartphone" class="w-4 h-4 text-crimson-600"></i>
+            <h3 class="font-bold text-sm text-navy-900 dark:text-white">Bluetooth Commands (9600 Baud)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Key</th>
+                  <th class="px-4 py-2.5 font-semibold">Motion</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">F</td><td class="px-4 py-2">Forward (all motors 255)</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">B</td><td class="px-4 py-2">Backward (all motors 255)</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">L / R</td><td class="px-4 py-2">Spin Left / Spin Right</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">I / J</td><td class="px-4 py-2">Forward-Right / Forward-Left</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">K / M</td><td class="px-4 py-2">Back-Right / Back-Left</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-crimson-600">T</td><td class="px-4 py-2">Stop (release all motors)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -884,6 +1251,40 @@
           renderRoadmap();
         });
       });
+
+
+      // Copy RC Car Code
+      const copyRcBtn = document.getElementById('copyRcCodeBtn');
+      const copyRcLabel = document.getElementById('copyRcCodeLabel');
+      const rcCodeBlock = document.getElementById('rcCodeBlock');
+      if (copyRcBtn && rcCodeBlock) {
+        copyRcBtn.addEventListener('click', () => {
+          const text = rcCodeBlock.textContent;
+          const done = () => {
+            copyRcLabel.textContent = 'Copied!';
+            setTimeout(() => { copyRcLabel.textContent = 'Copy Code'; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              done();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      }
 
       if (window.lucide) lucide.createIcons();
     }
